@@ -26,7 +26,8 @@ const initGame = () => {
     message.innerText = "";
     letterContainer.innerHTML = ""; //Clear old buttons
     playAgainButton.classList.remove("show");
-wordInProgress.classList.remove("revealed");
+    wordInProgress.classList.remove("revealed");
+    wordInProgress.classList.remove("hide");
 
     createLetterButtons();
 };
@@ -61,7 +62,7 @@ const handleGuess = (button) => {
     const guess = button.innerText;
     const wordArray = word.split("");
 
-    if(wordArray.includes(guess)) {
+    if (wordArray.includes(guess)) {
         for (let i = 0; i < wordArray.length; i++) {
             if (wordArray[i] === guess) {
                 revealWord[i] = guess;
@@ -87,6 +88,10 @@ const handleGuess = (button) => {
 const updateGuessesRemaining = () => {
     if (remainingGuesses === 0) {
         message.innerHTML = `Game over! The word was <span class="highlight">${word}</span>.`;
+
+        // Hide the word in progress ONLY here
+        wordInProgress.classList.add("hide");
+
         blocker();
         startOver();
     } else {

@@ -218,4 +218,9 @@ body {
   }
 }
 
+/* Place this at the very end of styles.css, after ALL media queries */
+.word-in-progress.hide {
+  display: none;
+}
+
 
